@@ -34,6 +34,8 @@ p,li{color:var(--soft)}
 .nav-email,.nav-whatsapp{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:9px;color:var(--mint);background:transparent;border:1px solid var(--mint);cursor:pointer}
 .nav-email:hover,.nav-whatsapp:hover{background:#62efc00c;border-color:var(--mint)}
 main{--section-space:clamp(76px,9vw,128px)}
+.services-first{display:flex;flex-direction:column}
+.services-first > #services{order:-1}
 .hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding-block:clamp(52px,5.7vw,88px) var(--section-space)}
 .status,.eyebrow,.service-top,.case-impact span{font:500 12px/1.55 ui-monospace,monospace;letter-spacing:.04em}
 .status{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:#b8c9c8}
@@ -144,6 +146,8 @@ li::before{content:"✓";margin-right:9px;color:var(--mint)}
 .actions{gap:9px}
 .wordmark{font-size:18px}
 .nav{min-height:72px}
+/* Match the 86px anchor offset while the mobile header is 72px tall. */
+.services-first{padding-top:14px}
 }
 @media(prefers-reduced-motion:reduce){.stack circle:has(animateMotion){display:none}a{transition:none}}
 

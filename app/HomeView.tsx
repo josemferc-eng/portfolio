@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { ArrowDown, ArrowUp, Blocks, BrainCircuit, Cloud, MapPin, MonitorSmartphone, Server, ShieldCheck } from "lucide-react";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { contactCopy, dictionaries, getProjects, menuCopy, type Locale } from "./i18n";
@@ -27,18 +27,31 @@ function Availability({ locale }: { locale: Locale }) {
   );
 }
 
-export default function HomeView({ locale }: { locale: Locale }) {
+export default function HomeView({ locale, startAtServices = false }: { locale: Locale; startAtServices?: boolean }) {
   const copy = dictionaries[locale];
   const translatedProjects = getProjects(locale);
 
   const menu = menuCopy[locale];
   const labels = { ...copy.nav, connect: menu.connect };
-  const [activeSection, setActiveSection] = useState<Section>("about");
+  const [activeSection, setActiveSection] = useState<Section>(startAtServices ? "services" : "about");
+  const [servicesFirst, setServicesFirst] = useState(startAtServices);
   const [open, setOpen] = useState(false);
   const mobile = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const [indicator, setIndicator] = useState<{ left: number; top: number; width: number } | null>(null);
+
+  // The initial HTML puts services first. Restore the full page and align it
+  // before the browser paints the hydrated layout, without a second navigation.
+  useLayoutEffect(() => {
+    if (!startAtServices) return;
+    if (servicesFirst) {
+      setServicesFirst(false);
+      return;
+    }
+    const target = document.getElementById(location.hash.slice(1)) ?? document.getElementById("services");
+    target?.scrollIntoView({ behavior: "instant" });
+  }, [startAtServices, servicesFirst]);
 
   useEffect(() => {
     const update = () => {
@@ -141,7 +154,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
               {labels[id]}
             </a>
           ))}
-          <LanguageSwitcher current={locale} section={activeSection} />
+          <LanguageSwitcher current={locale} section={activeSection} commercial={startAtServices} />
           <div className="mobile-nav" ref={mobile}>
             <button ref={toggle} className="menu-toggle" type="button"
               aria-label={open ? menu.close : menu.open}
@@ -169,7 +182,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
         </div>
       </nav>
 
-      <main>
+      <main className={servicesFirst ? "services-first" : undefined}>
       <section className="hero shell" id="about" tabIndex={-1}>
         <div className="intro">
           <Availability locale={locale} />

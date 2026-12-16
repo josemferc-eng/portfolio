@@ -7,6 +7,7 @@ import { languages, menuCopy, type Locale } from "./i18n";
 
 type Props = {
   current: Locale;
+  commercial: boolean;
   section: "about" | "work" | "capabilities" | "services" | "connect";
 };
 
@@ -17,13 +18,14 @@ function destination(section: Props["section"]) {
   return `#${section}`;
 }
 
-export default function LanguageSwitcher({ current, section }: Props) {
+export default function LanguageSwitcher({ current, section, commercial }: Props) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const label = menuCopy[current].language;
   const code = current.toUpperCase();
-  const hash = open ? destination(section) : "";
+  const path = commercial && section === "services" ? "/services" : "";
+  const hash = open && !path ? destination(section) : "";
 
   useEffect(() => {
     if (!open) return;
@@ -80,7 +82,7 @@ export default function LanguageSwitcher({ current, section }: Props) {
               hrefLang={lang}
               aria-current={locale === current ? "true" : undefined}
               className="lang-switcher-option"
-              href={`/${locale}${hash}`}
+              href={`/${locale}${path}${hash}`}
               onClick={event => {
                 if (locale === current) event.preventDefault();
                 setOpen(false);

@@ -1,9 +1,6 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import Home from "../HomeView";
 import { languages, type Locale } from "../i18n";
-
-type Props = { params: Promise<{ locale: string }> };
+import { routeLocale, socialMetadata, type LocaleProps } from "./socialMetadata";
 
 const descriptions: Record<Locale, string> = {
   en: "Senior Full-Stack Developer with over 7 years of experience building web and mobile applications, AI-powered solutions and business integrations with React, Node.js and AWS.",
@@ -21,48 +18,15 @@ export function generateStaticParams() {
   return languages.map(({ locale }) => ({ locale }));
 }
 
-async function routeLanguage(params: Props["params"]) {
-  const { locale } = await params;
-  const language = languages.find(item => item.locale === locale);
-  if (!language) notFound();
-  return language;
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await routeLanguage(params);
-  const description = descriptions[locale];
-  const url = `/${locale}`;
-  const ogLocales = { en: "en_US", es: "es_419", pt: "pt_BR" };
-  const image = {
-    url: "/og/jose-manuel-fernandez.png",
-    width: 1200,
-    height: 630,
-    type: "image/png",
+export async function generateMetadata({ params }: LocaleProps) {
+  const locale = await routeLocale(params);
+  return socialMetadata(locale, {
+    description: descriptions[locale],
+    imagePath: "/og/jose-manuel-fernandez.png",
     alt: imageAlt[locale],
-  };
-
-  return {
-    description,
-    alternates: {
-      canonical: url,
-      languages: {
-        ...Object.fromEntries(languages.map(item => [item.lang, `/${item.locale}`])),
-        "x-default": "/",
-      },
-    },
-    openGraph: {
-      type: "website",
-      images: [image],
-      url,
-      description,
-      locale: ogLocales[locale],
-      alternateLocale: languages.filter(item => item.locale !== locale).map(item => ogLocales[item.locale]),
-    },
-    twitter: { card: "summary_large_image", description, images: [image] },
-  };
+  });
 }
 
-export default async function LocalizedHome({ params }: Props) {
-  const { locale } = await routeLanguage(params);
-  return <Home locale={locale} />;
+export default async function LocalizedHome({ params }: LocaleProps) {
+  return <Home locale={await routeLocale(params)} />;
 }
