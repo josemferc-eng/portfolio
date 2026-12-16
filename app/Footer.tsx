@@ -5,7 +5,7 @@ import { contactCopy, type Locale } from "./i18n";
 export default function Footer({ locale }: { locale: Locale }) {
   const text = contactCopy[locale];
   return (
-    <footer className="site-footer" id="connect">
+    <footer className="site-footer" id="connect" tabIndex={-1}>
       <div className="shell">
         <h2>{text.title}</h2>
         <p>{text.invite}</p>

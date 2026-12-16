@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { Blocks, BrainCircuit, Cloud, MapPin, MonitorSmartphone, Server, ShieldCheck } from "lucide-react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { ArrowDown, ArrowUp, Blocks, BrainCircuit, Cloud, MapPin, MonitorSmartphone, Server, ShieldCheck } from "lucide-react";
 import LanguageSwitcher from "./LanguageSwitcher";
-import { dictionaries, getProjects, localeLabels, type Locale } from "./i18n";
+import { dictionaries, getProjects, localeLabels, menuCopy, type Locale } from "./i18n";
 import ProjectsCarousel from "./ProjectsCarousel";
 import ProjectCard from "./ProjectCard";
 import ServicesSection from "./ServicesSection";
@@ -14,6 +14,18 @@ import Stack from "./Stack";
 import Footer from "./Footer";
 
 const capabilityIcons = [Blocks, MonitorSmartphone, Server, Cloud, BrainCircuit, ShieldCheck];
+const sections = ["about", "work", "capabilities", "services", "connect"] as const;
+type Section = typeof sections[number];
+
+function Availability({ locale }: { locale: Locale }) {
+  return (
+    <div className="status">
+      <span><i aria-hidden="true" />{dictionaries[locale].available}</span>
+      <span aria-hidden="true">·</span>
+      <span><MapPin size={14} aria-hidden="true" />São Paulo, {locale === "en" ? "Brazil" : "Brasil"}</span>
+    </div>
+  );
+}
 
 export default function HomeView({ locale }: { locale: Locale }) {
   const copy = dictionaries[locale];
@@ -24,20 +36,25 @@ export default function HomeView({ locale }: { locale: Locale }) {
     pt: "Desenvolvedor de software full-stack",
   }[locale];
 
-  const [activeSection, setActiveSection] = useState("about");
+  const menu = menuCopy[locale];
+  const labels = { ...copy.nav, connect: menu.connect };
+  const [activeSection, setActiveSection] = useState<Section>("about");
+  const [open, setOpen] = useState(false);
+  const mobile = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const [indicator, setIndicator] = useState<{ left: number; top: number; width: number } | null>(null);
 
   useEffect(() => {
-    const ids = ["about", "work", "capabilities", "services"];
     const update = () => {
       const marker = window.innerHeight * 0.45;
-      let current = ids[0];
-      for (const id of ids) {
+      let current: Section = "about";
+      for (const id of sections) {
         const element = document.getElementById(id);
         if (element && element.getBoundingClientRect().top <= marker) current = id;
       }
-      setActiveSection(current);
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      setActiveSection(atEnd ? "connect" : current);
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
@@ -47,6 +64,43 @@ export default function HomeView({ locale }: { locale: Locale }) {
       window.removeEventListener("resize", update);
     };
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const close = () => setOpen(false);
+    const outside = (event: Event) => {
+      if (!mobile.current?.contains(event.target as Node)) close();
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        close();
+        toggle.current?.focus({ preventScroll: true });
+      }
+    };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", escape);
+    desktop.addEventListener("change", close);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", escape);
+      desktop.removeEventListener("change", close);
+    };
+  }, [open]);
+
+  function navigate(event: MouseEvent<HTMLAnchorElement>, id: Section) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    setOpen(false);
+    if (event.detail === 0) document.getElementById(id)?.focus({ preventScroll: true });
+    // Lenis handles the click on window. Skip the browser's competing anchor jump.
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      event.preventDefault();
+      const hash = `#${id}`;
+      if (location.hash !== hash) history.pushState(history.state, "", hash);
+    }
+  }
 
   useEffect(() => {
     const update = () => {
@@ -81,41 +135,57 @@ export default function HomeView({ locale }: { locale: Locale }) {
               opacity: indicator ? 1 : 0,
             }}
           />
-          {([
-            ["about", copy.nav.about],
-            ["work", copy.nav.work],
-            ["capabilities", copy.nav.capabilities],
-            ["services", copy.nav.services],
-          ] as const).map(([id, label]) => (
+          {sections.map((id) => (
             <a
               key={id}
               ref={(element) => { linkRefs.current[id] = element; }}
               href={`#${id}`}
+              onClick={(event) => navigate(event, id)}
               aria-current={activeSection === id ? "location" : undefined}
             >
-              {label}
+              {labels[id]}
             </a>
           ))}
           <LanguageSwitcher
             current={locale}
-            ariaLabel="Language"
+            ariaLabel={menu.language}
             items={[
               { locale: "en", label: localeLabels.en, href: "/en" },
               { locale: "es", label: localeLabels.es, href: "/es" },
               { locale: "pt", label: localeLabels.pt, href: "/pt" },
             ]}
           />
+          <div className="mobile-nav" ref={mobile}>
+            <button ref={toggle} className="menu-toggle" type="button"
+              aria-label={open ? menu.close : menu.open}
+              aria-expanded={open} aria-controls="mobile-panel"
+              onClick={() => setOpen(value => !value)}>
+              <span /><span /><span />
+            </button>
+            <div id="mobile-panel" className="mobile-panel" inert={!open} data-lenis-prevent="">
+              {sections.map((id, index) => {
+                const active = activeSection === id;
+                const Direction = index < sections.indexOf(activeSection) ? ArrowUp : ArrowDown;
+                return (
+                  <a key={id} href={`#${id}`} aria-current={active ? "location" : undefined}
+                    onClick={(event) => navigate(event, id)}
+                    style={{ transitionDelay: open ? `${index * 35}ms` : "0ms" }}>
+                    <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                    {labels[id]}
+                    {!active && <Direction size={18} aria-hidden />}
+                  </a>
+                );
+              })}
+              <Availability locale={locale} />
+            </div>
+          </div>
         </div>
       </nav>
 
       <main>
-      <section className="hero shell" id="about">
+      <section className="hero shell" id="about" tabIndex={-1}>
         <div className="intro">
-          <div className="status">
-            <span><i aria-hidden="true" />{copy.available}</span>
-            <span aria-hidden="true">·</span>
-            <span><MapPin size={14} aria-hidden="true" />São Paulo, {locale === "en" ? "Brazil" : "Brasil"}</span>
-          </div>
+          <Availability locale={locale} />
           <h1>Jose Manuel<br/>Fernández<span>.</span></h1>
           <h2>{role}</h2>
           <p>{copy.aboutP1}</p>
@@ -124,7 +194,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
         <Stack />
       </section>
 
-      <section className="work shell" id="work">
+      <section className="work shell" id="work" tabIndex={-1}>
         <header className="section-heading">
           <div>
             <p className="eyebrow">{copy.selectedWork}</p>
@@ -141,7 +211,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
         </ProjectsCarousel>
       </section>
 
-      <section className="section capabilities-section" id="capabilities">
+      <section className="section capabilities-section" id="capabilities" tabIndex={-1}>
         <div className="shell">
           <div className="section-heading">
             <div>

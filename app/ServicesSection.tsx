@@ -44,7 +44,7 @@ export default function ServicesSection({ locale }: { locale: Locale }) {
   const email = `mailto:${contact.email}?subject=${encodeURIComponent(text.eyebrow)}&body=${message}`;
 
   return (
-    <section className="section shell business-services" id="services" aria-labelledby="services-title">
+    <section className="section shell business-services" id="services" tabIndex={-1} aria-labelledby="services-title">
       <header id="contact">
         <p className="eyebrow">{text.eyebrow}</p>
         <h2 id="services-title">{text.title} <em>{text.emphasis}</em></h2>

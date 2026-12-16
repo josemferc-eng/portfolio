@@ -2,6 +2,12 @@ import { capabilities, projects, services } from "./data";
 
 export type Locale = "en" | "es" | "pt";
 
+export const menuCopy = {
+  en: { connect: "Contact", open: "Open menu", close: "Close menu", language: "Language" },
+  es: { connect: "Contacto", open: "Abrir menú", close: "Cerrar menú", language: "Idioma" },
+  pt: { connect: "Contato", open: "Abrir menu", close: "Fechar menu", language: "Idioma" },
+};
+
 export const contactCopy = {
   en: {
     title: "Let’s work together.",

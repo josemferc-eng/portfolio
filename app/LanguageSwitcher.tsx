@@ -35,7 +35,9 @@ export default function LanguageSwitcher({ items, current, ariaLabel }: Props) {
   }, [open]);
 
   return (
-    <div className="lang-switcher" ref={ref}>
+    <div className="lang-switcher" ref={ref} onBlur={(event) => {
+      if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+    }}>
       <button
         type="button"
         className="lang-switcher-trigger"
