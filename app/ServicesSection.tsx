@@ -1,4 +1,7 @@
-import { LayoutDashboard, Mail, MessageCircle, MessagesSquare, Workflow } from "lucide-react";
+"use client";
+
+import { useEffect, useState } from "react";
+import { ArrowLeft, LayoutDashboard, Mail, MessageCircle, MessagesSquare, Mic, MoreVertical, Paperclip, Phone, Smile, Video, Workflow } from "lucide-react";
 import { dictionaries, type Locale } from "./i18n";
 import { WhatsAppIcon } from "./SocialIcons";
 import { contact } from "./contact";
@@ -13,6 +16,23 @@ const servicesCopy = {
     start: "Hablar por WhatsApp",
     email: "Enviar un email",
     message: "Hola, Jose. Me gustaría automatizar una tarea de mi negocio. ¿Podemos revisar cómo la hacemos hoy?",
+    demoLabel: "En acción",
+    demoTitle: "Míralo en acción",
+    demoIntro: "Una conversación puede convertirse en un flujo que responde, recopila información y ayuda a tu equipo.",
+    whatsappTab: "Bot de WhatsApp",
+    widgetTab: "Widget web",
+    whatsappName: "Atención al cliente",
+    whatsappOnline: "en línea",
+    whatsappPlaceholder: "Escribe un mensaje",
+    appointmentTimes: ["09:00", "11:30", "15:00"],
+    appointmentPrompt: "Horarios disponibles",
+    demo: [
+      ["Hola, ¿tienen un horario disponible este viernes?", "Sí. Estos son los horarios disponibles para el viernes.", "Perfecto. Me gustaría reservar a las {time}.", "Listo. Tu cita quedó reservada para el viernes a las {time}."],
+      ["¿Qué incluye este servicio?", "Puedo responder las preguntas frecuentes y derivarte con el equipo.", "Quiero hablar con una persona."],
+      ["Envié una consulta desde la web.", "La solicitud crea un contacto y avisa al equipo por WhatsApp o email.", "Así nadie pierde el seguimiento."],
+      ["¿Cómo puedo ver los pedidos pendientes?", "El panel reúne pedidos, pagos y tareas en un solo lugar.", "Quiero filtrar los pedidos de hoy."],
+    ],
+    widgetDemo: ["Hola, ¿qué incluye este servicio?", "Puedo responder tus preguntas y derivarte con el equipo cuando necesites ayuda.", "Quiero hablar con una persona."],
   },
   pt: {
     eyebrow: "Serviços para você",
@@ -23,6 +43,23 @@ const servicesCopy = {
     start: "Falar pelo WhatsApp",
     email: "Enviar um e-mail",
     message: "Olá, Jose! Gostaria de automatizar uma tarefa da minha empresa. Podemos conversar sobre como ela funciona hoje?",
+    demoLabel: "Na prática",
+    demoTitle: "Veja como funciona",
+    demoIntro: "Uma conversa pode se transformar em um fluxo que responde, coleta informações e ajuda sua equipe.",
+    whatsappTab: "Bot de WhatsApp",
+    widgetTab: "Widget para sites",
+    whatsappName: "Atendimento",
+    whatsappOnline: "online",
+    whatsappPlaceholder: "Digite uma mensagem",
+    appointmentTimes: ["09:00", "11:30", "15:00"],
+    appointmentPrompt: "Horários disponíveis",
+    demo: [
+      ["Olá, vocês têm horário disponível nesta sexta-feira?", "Sim. Estes são os horários disponíveis para sexta-feira.", "Perfeito. Gostaria de agendar às {time}.", "Pronto. Seu agendamento ficou para sexta-feira às {time}."],
+      ["O que está incluído neste serviço?", "Posso responder dúvidas frequentes e encaminhar você para a equipe.", "Quero falar com uma pessoa."],
+      ["Enviei uma dúvida pelo site.", "O pedido cria um contato e avisa a equipe pelo WhatsApp ou e-mail.", "Assim ninguém perde o acompanhamento."],
+      ["Como vejo os pedidos pendentes?", "O painel reúne pedidos, pagamentos e tarefas em um só lugar.", "Quero filtrar os pedidos de hoje."],
+    ],
+    widgetDemo: ["Olá, o que está incluído neste serviço?", "Posso responder suas dúvidas e encaminhar você para a equipe quando precisar.", "Quero falar com uma pessoa."],
   },
   en: {
     eyebrow: "Services for you",
@@ -33,6 +70,23 @@ const servicesCopy = {
     start: "Chat on WhatsApp",
     email: "Send an email",
     message: "Hi Jose, I’d like to automate a task in my business. Can we talk about how it works today?",
+    demoLabel: "In action",
+    demoTitle: "See it in action",
+    demoIntro: "A conversation can become a flow that answers questions, collects information and helps your team move faster.",
+    whatsappTab: "WhatsApp bot",
+    widgetTab: "Website widget",
+    whatsappName: "Customer support",
+    whatsappOnline: "online",
+    whatsappPlaceholder: "Type a message",
+    appointmentTimes: ["09:00", "11:30", "15:00"],
+    appointmentPrompt: "Available times",
+    demo: [
+      ["Hi, do you have an opening this Friday?", "Yes. These are the available times for Friday.", "Great. I’d like to book at {time}.", "Done. Your appointment is booked for Friday at {time}."],
+      ["What does this service include?", "I can answer common questions and hand the conversation to your team.", "I’d like to speak with someone."],
+      ["I sent a question from the website.", "The request creates a contact and alerts your team by WhatsApp or email.", "That keeps the follow-up in one place."],
+      ["How can I see pending orders?", "The dashboard brings orders, payments and tasks together.", "I want to filter today’s orders."],
+    ],
+    widgetDemo: ["Hi, what does this service include?", "I can answer your questions and hand the conversation to your team when needed.", "I’d like to speak with someone."],
   },
 };
 
@@ -40,8 +94,39 @@ const icons = [MessageCircle, MessagesSquare, Workflow, LayoutDashboard];
 
 export default function ServicesSection({ locale }: { locale: Locale }) {
   const text = servicesCopy[locale];
+  const [demoMode, setDemoMode] = useState<"whatsapp" | "widget">("whatsapp");
+  const [messageStep, setMessageStep] = useState(0);
+  const [selectedTime, setSelectedTime] = useState("11:30");
   const message = encodeURIComponent(text.message);
   const email = `mailto:${contact.email}?subject=${encodeURIComponent(text.eyebrow)}&body=${message}`;
+  const demoMessages = demoMode === "whatsapp" ? text.demo[0] : text.widgetDemo;
+
+  useEffect(() => {
+    setMessageStep(0);
+    setSelectedTime("11:30");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      setMessageStep(demoMessages.length - 1);
+      return;
+    }
+    let timer = 0;
+    const schedule = (step: number) => {
+      timer = window.setTimeout(() => {
+        if (step >= demoMessages.length - 1) {
+          timer = window.setTimeout(() => {
+            setMessageStep(0);
+            schedule(0);
+          }, 4800);
+          return;
+        }
+        const next = step + 1;
+        setMessageStep(next);
+        schedule(next);
+      }, 1900);
+    };
+    schedule(0);
+    return () => window.clearTimeout(timer);
+  }, [demoMode, demoMessages]);
 
   return (
     <section className="section shell business-services" id="services" tabIndex={-1} aria-labelledby="services-title">
@@ -72,6 +157,80 @@ export default function ServicesSection({ locale }: { locale: Locale }) {
           );
         })}
       </div>
+      <section className="service-demo-section" aria-labelledby="service-demo-title">
+        <div className="service-demo-copy">
+          <p className="eyebrow">{text.demoLabel}</p>
+          <h3 id="service-demo-title">{text.demoTitle}</h3>
+          <p>{text.demoIntro}</p>
+          <div className="service-demo-tabs" role="tablist" aria-label={text.demoLabel}>
+            <button type="button" role="tab" aria-selected={demoMode === "whatsapp"} className={demoMode === "whatsapp" ? "active" : ""} onClick={() => setDemoMode("whatsapp")}>
+              <WhatsAppIcon aria-hidden="true" />{text.whatsappTab}
+            </button>
+            <button type="button" role="tab" aria-selected={demoMode === "widget"} className={demoMode === "widget" ? "active" : ""} onClick={() => setDemoMode("widget")}>
+              <MessagesSquare aria-hidden="true" size={17} />{text.widgetTab}
+            </button>
+          </div>
+        </div>
+        <div className="service-demo-stage" aria-live="polite">
+          {demoMode === "whatsapp" ? (
+            <div className="service-demo-phone" aria-label={text.whatsappTab}>
+              <div className="service-demo-phone-shell">
+                <div className="service-demo-phone-screen">
+                  <div className="service-demo-phone-island" aria-hidden="true" />
+                  <div className="service-demo-phone-statusbar" aria-hidden="true">
+                    <span>9:41</span>
+                    <span className="service-demo-phone-status-icons"><i /><i /><b /></span>
+                  </div>
+                  <div className="service-demo-phone-header">
+                    <ArrowLeft aria-hidden="true" size={17} strokeWidth={2.2} />
+                    <span className="service-demo-phone-avatar">JM</span>
+                    <span className="service-demo-phone-contact"><strong>{text.whatsappName}</strong><small>{text.whatsappOnline}</small></span>
+                    <span className="service-demo-phone-actions"><Video aria-hidden="true" size={15} /><Phone aria-hidden="true" size={15} /><MoreVertical aria-hidden="true" size={16} /></span>
+                  </div>
+                  <div className={demoMode === "whatsapp" && messageStep === 1 ? "service-demo-messages has-replies" : "service-demo-messages"}>
+                    {demoMessages.slice(0, messageStep + 1).map((messageText, index) => (
+                      <p className={index % 2 === 0 ? "service-demo-message customer" : "service-demo-message bot"} key={`${demoMode}-${index}-${messageText}`}>
+                        {messageText.replace("{time}", selectedTime)}
+                        <span className="service-demo-message-meta">10:32 {index % 2 === 0 && <b>✓✓</b>}</span>
+                      </p>
+                    ))}
+                  </div>
+                  {demoMode === "whatsapp" && messageStep === 1 && (
+                    <div className="service-demo-quick-replies" role="group" aria-label={text.appointmentPrompt}>
+                      <span>{text.appointmentPrompt}</span>
+                      {text.appointmentTimes.map((time) => (
+                        <button type="button" key={time} className={selectedTime === time ? "active" : ""} aria-label={`${text.appointmentPrompt}: ${time}`} onClick={() => { setSelectedTime(time); setMessageStep(2); }}>
+                          {time}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  <div className="service-demo-phone-composer"><Smile aria-hidden="true" size={16} /><span>{text.whatsappPlaceholder}</span><Paperclip aria-hidden="true" size={16} /><Mic aria-hidden="true" size={16} /></div>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="service-demo-browser" aria-label={text.widgetTab}>
+              <div className="service-demo-browser-bar"><span /><span /><span /><small>your-business.com</small></div>
+              <div className="service-demo-browser-page">
+                <div className="service-demo-browser-brand" />
+                <div className="service-demo-browser-lines"><i /><i /><i /></div>
+                <div className="service-demo-browser-content"><i /><i /><i /></div>
+                <div className="service-demo-widget">
+                  <div className="service-demo-widget-head"><MessagesSquare aria-hidden="true" size={15} /><span>Chat</span></div>
+                  <div className="service-demo-messages">
+                    {demoMessages.slice(0, messageStep + 1).map((messageText, index) => (
+                      <p className={index % 2 === 0 ? "service-demo-message customer" : "service-demo-message bot"} key={`${demoMode}-${index}-${messageText}`}>
+                        {messageText}
+                      </p>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
     </section>
   );
 }
