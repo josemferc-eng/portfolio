@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
-import { ArrowDown, ArrowUp, Blocks, BrainCircuit, Cloud, MapPin, MonitorSmartphone, Server, ShieldCheck } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpRight, Blocks, BrainCircuit, Cloud, MapPin, MonitorSmartphone, Server, ShieldCheck } from "lucide-react";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { contactCopy, dictionaries, getProjects, menuCopy, type Locale } from "./i18n";
-import ProjectsCarousel from "./ProjectsCarousel";
+import ProjectsCarousel, { useProjectSelection } from "./ProjectsCarousel";
 import ProjectCard from "./ProjectCard";
 import ServicesSection from "./ServicesSection";
 import SmoothScroll from "./SmoothScroll";
@@ -14,6 +14,14 @@ import Stack from "./Stack";
 import Footer from "./Footer";
 
 const capabilityIcons = [Blocks, MonitorSmartphone, Server, Cloud, BrainCircuit, ShieldCheck];
+const capabilityProjects = [
+  "lavalentina",
+  "realtime-ai-conversations",
+  "omnichannel-support-platform",
+  "omnichannel-support-platform",
+  "realtime-ai-conversations",
+  "dstaff",
+] as const;
 const sections = ["about", "work", "capabilities", "services", "connect"] as const;
 type Section = typeof sections[number];
 
@@ -30,6 +38,7 @@ function Availability({ locale }: { locale: Locale }) {
 export default function HomeView({ locale, startAtServices = false }: { locale: Locale; startAtServices?: boolean }) {
   const copy = dictionaries[locale];
   const translatedProjects = getProjects(locale);
+  const { select: selectProject } = useProjectSelection();
 
   const menu = menuCopy[locale];
   const labels = { ...copy.nav, connect: menu.connect };
@@ -108,6 +117,16 @@ export default function HomeView({ locale, startAtServices = false }: { locale: 
       const hash = `#${id}`;
       if (location.hash !== hash) history.pushState(history.state, "", hash);
     }
+  }
+
+  function openCapabilityProject(slug: string) {
+    selectProject(slug);
+    const work = document.getElementById("work");
+    if (!work) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (location.hash !== "#work") history.pushState(history.state, "", "#work");
+    work.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    requestAnimationFrame(() => document.querySelector<HTMLElement>(".projects-carousel")?.focus({ preventScroll: true }));
   }
 
   useEffect(() => {
@@ -230,12 +249,20 @@ export default function HomeView({ locale, startAtServices = false }: { locale: 
           <div className="capabilities-grid">
             {copy.localizedCapabilities.map((cap, index) => {
               const Icon = capabilityIcons[index];
+              const project = translatedProjects.find(({ slug }) => slug === capabilityProjects[index]);
               return (
-                <article key={cap.label} className="service-card">
+                <button
+                  key={cap.label}
+                  type="button"
+                  className="service-card capability-card"
+                  aria-label={`${cap.label}: ${project?.title ?? ""}`}
+                  onClick={() => openCapabilityProject(capabilityProjects[index])}
+                >
                   <Icon aria-hidden="true" size={24} strokeWidth={1.7} />
                   <h3>{cap.label}</h3>
                   <p>{cap.detail}</p>
-                </article>
+                  <ArrowUpRight className="capability-card-arrow" aria-hidden="true" size={18} strokeWidth={1.8} />
+                </button>
               );
             })}
           </div>

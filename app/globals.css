@@ -107,6 +107,11 @@ main{--section-space:clamp(76px,9vw,128px)}
 .service-card{padding:clamp(20px,2vw,30px)}
 .service-card svg{display:block;color:var(--mint)}
 .service-card h3{margin-top:18px;font-size:21px}
+.capability-card{position:relative;width:100%;font:inherit;text-align:left;color:inherit;cursor:pointer;transition:background-color .25s ease,border-color .25s ease,transform .25s ease}
+.capability-card:hover{background:rgba(98,239,192,.08);border-color:#498a7a;transform:scale(1.03)}
+.capability-card:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+.capability-card-arrow{position:absolute;top:clamp(20px,2vw,30px);right:clamp(20px,2vw,30px);opacity:0;transform:translate(-4px,-4px);transition:opacity .25s ease,transform .25s ease}
+.capability-card:hover .capability-card-arrow,.capability-card:focus-visible .capability-card-arrow{opacity:1;transform:translate(0,0)}
 @media(max-width:1100px){
   .business-services{grid-template-columns:1fr;gap:32px}
 }
@@ -215,6 +220,7 @@ li::before{content:"✓";margin-right:9px;color:var(--mint)}
   .mobile-panel .status{font-size:11px;gap:6px}
 }
 @media(prefers-reduced-motion:reduce){
+  .capability-card,.capability-card-arrow,
   .menu-toggle span,.mobile-nav .mobile-panel,.mobile-panel a,.menu-toggle[aria-expanded="true"] + .mobile-panel{transition:none}
 }
 @media(max-width:800px){
