@@ -27,3 +27,23 @@ yarn-error.log*
 # vercel
 .vercel
 
+# agent / AI tooling (plans, instructions, caches)
+AGENTS.md
+CLAUDE.md
+CLAUDE.local.md
+.cursorrules
+.cursor/
+.claude/
+.claude.json
+.opencode/
+.codex/
+.continue/
+.aider*
+.windsurf/
+.gemini/
+.clinerules
+.copilot/
+.github/copilot-instructions.md
+*.plan.md
+*.aider.chat.history.md
+
