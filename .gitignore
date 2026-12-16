@@ -47,3 +47,6 @@ CLAUDE.local.md
 *.plan.md
 *.aider.chat.history.md
 
+
+# business data (kept local only)
+*.csv
