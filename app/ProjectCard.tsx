@@ -35,7 +35,7 @@ function LinkIcon({ label }: { label: string }) {
   return <ExternalLink size={18} aria-hidden />;
 }
 
-export default function ProjectCard({ project }: { project: Project }) {
+export default function ProjectCard({ project, labels }: { project: Project; labels: { contribution: string; outcome: string } }) {
   const companyUrl = companyLinkedIn[project.team];
   return (
     <article className="project-card project-card-inline">
@@ -48,21 +48,37 @@ export default function ProjectCard({ project }: { project: Project }) {
           <span className="project-meta-date">{project.period}</span>
         </div>
         <div className="project-body">
-          <h3 className="project-title-row">
-            <span>{project.title}</span>
-            {project.links.length > 0 && (
-              <span className="project-title-links">
-                {project.links.map((link) => (
-                  <a key={link.url} className="project-title-link" href={link.url} target="_blank" rel="noreferrer" aria-label={link.label}>
-                    <LinkIcon label={link.label} />
-                  </a>
-                ))}
-              </span>
-            )}
-          </h3>
-          <p>{project.description} {project.approach}</p>
+          <div className="project-heading">
+            <h3 className="project-title-row">
+              <span>{project.title}</span>
+              {project.links.length > 0 && (
+                <span className="project-title-links">
+                  {project.links.map((link) => {
+                    const name = link.label.toLowerCase() === project.title.toLowerCase() ? project.title : `${project.title}: ${link.label}`;
+                    return (
+                      <a key={link.url} className="project-title-link" href={link.url} target="_blank" rel="noreferrer" aria-label={name} title={name}>
+                        <LinkIcon label={link.label} />
+                      </a>
+                    );
+                  })}
+                </span>
+              )}
+            </h3>
+            <p className="project-summary">{project.summary}</p>
+          </div>
+          <div className="project-contributions">
+            <h4>{labels.contribution}</h4>
+            <ul>
+              {project.contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}
+            </ul>
+          </div>
+          {project.outcome && (
+            <div className="project-outcome">
+              <h4>{labels.outcome}</h4>
+              <p>{project.outcome}</p>
+            </div>
+          )}
           <div className="project-card-tags">{project.tags.map((t) => <span key={t}>{t}</span>)}</div>
-  
         </div>
       </Preview>
     </article>

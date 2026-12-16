@@ -225,7 +225,7 @@ li::before{content:"✓";margin-right:9px;color:var(--mint)}
   display:grid;
   grid-template-columns:minmax(0,1fr);
   --card-padding:clamp(16px,2.5vw,28px);
-  --preview-height:clamp(200px,35vw,440px);
+  --preview-height:clamp(180px,30vw,340px);
 }
 .projects-carousel{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr);perspective:1200px;touch-action:pan-y pinch-zoom}
 .projects-carousel:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
@@ -244,13 +244,22 @@ li::before{content:"✓";margin-right:9px;color:var(--mint)}
   transition:opacity 200ms ease-in,transform 200ms ease-in;
 }
 #work{scroll-margin-top:100px;padding-bottom:var(--section-space)}
-.projects-carousel .project-card{min-width:0;padding-inline:0}
-.projects-carousel .project-card,.projects-carousel .project-card .art,.projects-carousel .project-card .art-info{background:transparent;border:0}
+.projects-carousel .project-card{min-width:0}
+.projects-carousel .project-card .art,.projects-carousel .project-card .art-info{background:transparent;border:0}
 .project-card .art{flex:1;grid-template-rows:auto 1fr;background:var(--panel);border-radius:0;row-gap:clamp(16px,2.5vw,28px)}
 .project-card .art-visual{height:var(--preview-height);border-radius:12px}
 .project-card .art-info{min-width:0;padding:28px 0 0}
 .project-card .project-meta{gap:6px 12px}
-.project-card .project-title-row{flex-wrap:wrap}
+.project-card .project-title-row{flex-wrap:wrap;margin:0}
+.project-heading{display:grid;gap:6px}
+.project-summary{margin:0}
+.project-contributions,.project-outcome{display:grid;gap:8px}
+.project-body h4{margin:0;font:700 11px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mint)}
+.project-contributions ul{display:grid;gap:2px;margin:0;padding-left:18px}
+.project-contributions li{margin-block:0}
+.project-contributions li::marker{color:var(--mint)}
+.project-outcome p{margin:0}
+.project-card .project-card-tags{margin:0}
 .projects-carousel-dot{position:relative}
 .projects-carousel-dot::before{content:"";position:absolute;inset:-14px -4px}
 .projects-carousel-dot:focus-visible{outline:2px solid var(--mint);outline-offset:4px}

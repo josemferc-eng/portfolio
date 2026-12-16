@@ -198,7 +198,6 @@ export default function HomeView({ locale, startAtServices = false }: { locale: 
       <section className="work shell" id="work" tabIndex={-1}>
         <header className="section-heading">
           <div>
-            <p className="eyebrow">{copy.selectedWork}</p>
             <h2>{copy.workTitle} <em>{copy.workEmphasis}</em></h2>
           </div>
         </header>
@@ -207,7 +206,11 @@ export default function HomeView({ locale, startAtServices = false }: { locale: 
           projects={translatedProjects}
         >
           {translatedProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              labels={{ contribution: copy.contributionLabel, outcome: copy.outcomeLabel }}
+            />
           ))}
         </ProjectsCarousel>
       </section>
