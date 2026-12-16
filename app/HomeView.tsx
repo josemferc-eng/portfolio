@@ -104,7 +104,6 @@ export default function HomeView({ locale }: { locale: Locale }) {
       <ServicesSection locale={locale} />
 
       <footer className="contact-footer">
-        <a className="footer-name" href="#top">Jose Manuel Fernández ↑</a>
         <div className="footer-socials">
           <a href="https://www.linkedin.com/in/jose-manuel-fern%C3%A1ndez-carb%C3%B3-43582244a/" target="_blank" rel="noreferrer">
             <LinkedInIcon /> LinkedIn
@@ -119,7 +118,6 @@ export default function HomeView({ locale }: { locale: Locale }) {
             <Mail aria-hidden="true" size={20} /> {copy.emailMe}
           </a>
         </div>
-        <a href="#work">{copy.nav.work}</a>
       </footer>
     </main>
   );

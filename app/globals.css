@@ -116,7 +116,6 @@ li::before{content:"✓";margin-right:9px;color:var(--mint)}
 .service-actions{margin-top:16px}
 .contact-footer,.case-footer{border-top:1px solid var(--line);padding-block:28px;color:var(--soft);flex-wrap:wrap}
 .contact-footer{width:100%;padding-inline:20px;font-size:14px;font-weight:600}
-.contact-footer .footer-name{font-size:16px;color:var(--mint)}
 .contact-footer .footer-socials{flex-wrap:wrap;gap:8px 24px}
 .footer-socials a{display:inline-flex;align-items:center;gap:8px;min-height:44px}
 .footer-socials svg{width:20px;height:20px;color:var(--mint)}
