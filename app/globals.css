@@ -270,6 +270,7 @@ li::before{content:"✓";margin-right:9px;color:var(--mint)}
 @media(prefers-reduced-motion:no-preference){
   .social-fab-toggle::after{animation:availability-pulse 2s ease-out infinite}
 }
+.social-fab-toggle[aria-expanded="true"]::after{animation:none;opacity:0}
 .social-fab-toggle:hover{filter:brightness(1.08);transform:translateY(-2px)}
 .social-fab-toggle:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
 .social-fab-menu{display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 16px 40px rgba(0,0,0,.5)}
