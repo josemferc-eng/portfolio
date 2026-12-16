@@ -2,7 +2,7 @@ import { capabilities, projects, services } from "./data";
 
 export type Locale = "en" | "es" | "pt";
 
-export const localeLabels: Record<Locale, string> = { en: "EN", es: "ES", pt: "PT" };
+export const localeLabels: Record<Locale, string> = { en: "EN-US", es: "ES-US", pt: "PT-BR" };
 
 type Copy = {
   nav: { work: string; services: string; capabilities: string; about: string; talk: string; main: string };
