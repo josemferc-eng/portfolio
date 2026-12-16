@@ -35,7 +35,7 @@ function LinkIcon({ label }: { label: string }) {
   return <ExternalLink size={18} aria-hidden />;
 }
 
-export default function ProjectCard({ project, labels }: { project: Project; labels: { contribution: string; outcome: string } }) {
+export default function ProjectCard({ project, labels }: { project: Project; labels: { contribution: string } }) {
   const companyUrl = companyLinkedIn[project.team];
   return (
     <article className="project-card project-card-inline">
@@ -72,12 +72,6 @@ export default function ProjectCard({ project, labels }: { project: Project; lab
               {project.contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}
             </ul>
           </div>
-          {project.outcome && (
-            <div className="project-outcome">
-              <h4>{labels.outcome}</h4>
-              <p>{project.outcome}</p>
-            </div>
-          )}
           <div className="project-card-tags">{project.tags.map((t) => <span key={t}>{t}</span>)}</div>
         </div>
       </Preview>

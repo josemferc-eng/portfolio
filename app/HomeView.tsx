@@ -213,7 +213,7 @@ export default function HomeView({ locale, startAtServices = false }: { locale: 
             <ProjectCard
               key={project.slug}
               project={project}
-              labels={{ contribution: copy.contributionLabel, outcome: copy.outcomeLabel }}
+              labels={{ contribution: copy.contributionLabel }}
             />
           ))}
         </ProjectsCarousel>

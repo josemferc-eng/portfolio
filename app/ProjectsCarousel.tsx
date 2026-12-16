@@ -59,7 +59,6 @@ export default function ProjectsCarousel({ children, label, projects, previousLa
     container.scrollTo({ left: Math.max(0, left), behavior: reduce ? "auto" : "smooth" });
   }, [current]);
 
-  const counter = `${String(active + 1).padStart(2, "0")} / ${String(count).padStart(2, "0")}`;
   const liveText = current
     ? announcement
         .replace("{title}", current.title)
@@ -141,13 +140,14 @@ export default function ProjectsCarousel({ children, label, projects, previousLa
                   ref={(element) => { itemRefs.current[slug] = element; }}
                   className={index === active ? "projects-carousel-index-item active" : "projects-carousel-index-item"}
                   aria-current={index === active ? "true" : undefined}
+                  aria-label={title}
+                  title={title}
                   onClick={() => selectIndex(index)}
                 >
-                  {title}
+                  <span aria-hidden="true" />
                 </button>
               ))}
             </div>
-            <span className="projects-carousel-counter">{counter}</span>
           </div>
         )}
         <div className="sr-only" aria-live="polite" aria-atomic="true">{liveText}</div>
