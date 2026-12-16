@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Blocks, BrainCircuit, Cloud, Mail, MapPin, MonitorSmartphone, Server, ShieldCheck } from "lucide-react";
-import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from "./SocialIcons";
+import { Blocks, BrainCircuit, Cloud, MapPin, MonitorSmartphone, Server, ShieldCheck } from "lucide-react";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { dictionaries, getProjects, localeLabels, type Locale } from "./i18n";
 import ProjectsCarousel from "./ProjectsCarousel";
@@ -102,23 +101,6 @@ export default function HomeView({ locale }: { locale: Locale }) {
       </section>
 
       <ServicesSection locale={locale} />
-
-      <footer className="contact-footer">
-        <div className="footer-socials">
-          <a href="https://www.linkedin.com/in/jose-manuel-fern%C3%A1ndez-carb%C3%B3-43582244a/" target="_blank" rel="noreferrer">
-            <LinkedInIcon /> LinkedIn
-          </a>
-          <a href="https://github.com/josemcarbo" target="_blank" rel="noreferrer">
-            <GitHubIcon /> GitHub
-          </a>
-          <a href="https://wa.me/5515981611012" target="_blank" rel="noreferrer">
-            <WhatsAppIcon /> WhatsApp
-          </a>
-          <a href="mailto:josemfer.c@gmail.com">
-            <Mail aria-hidden="true" size={20} /> {copy.emailMe}
-          </a>
-        </div>
-      </footer>
     </main>
   );
 }

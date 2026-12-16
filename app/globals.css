@@ -20,8 +20,8 @@ h1,h2,h3{letter-spacing:-.045em;line-height:1.12;text-wrap:balance}
 h2{font-size:clamp(32px,3.4vw,48px)}
 em{font-style:normal;color:var(--mint)}
 p,li{color:var(--soft)}
-.nav,.nav-links,.actions,.service-actions,.contact-choices,.contact-footer,.contact-footer div,.case-footer,.service-top,.project-bottom,.project-meta,.section-heading{display:flex;align-items:center;gap:20px}
-.nav,.contact-footer,.case-footer,.service-top,.project-bottom,.project-meta,.section-heading{justify-content:space-between}
+.nav,.nav-links,.actions,.service-actions,.contact-choices,.case-footer,.service-top,.project-bottom,.project-meta,.section-heading{display:flex;align-items:center;gap:20px}
+.nav,.case-footer,.service-top,.project-bottom,.project-meta,.section-heading{justify-content:space-between}
 .nav{position:sticky;top:0;width:100%;min-height:86px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600;padding-left:20px;padding-right:20px;background:var(--bg);z-index:999;display:flex;align-items:center}
 .wordmark{font-size:23px;letter-spacing:-.06em;font-weight:800;display:inline-flex;align-items:center}
 .wordmark-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;margin-right:16px;flex-shrink:0}
@@ -114,18 +114,7 @@ li::before{content:"✓";margin-right:9px;color:var(--mint)}
 .case-content{grid-template-columns:1fr 1.7fr;border-top:1px solid var(--line)}
 .service-invite{margin-top:24px;max-width:42ch;color:inherit;font-weight:700}
 .service-actions{margin-top:16px}
-.contact-footer,.case-footer{border-top:1px solid var(--line);padding-block:28px;color:var(--soft);flex-wrap:wrap}
-.contact-footer{width:100%;padding-inline:20px;font-size:14px;font-weight:600}
-.contact-footer .footer-socials{flex-wrap:wrap;gap:8px 24px}
-.footer-socials a{display:inline-flex;align-items:center;gap:8px;min-height:44px}
-.footer-socials svg{width:20px;height:20px;color:var(--mint)}
-@media(max-width:1000px){
-  .contact-footer .footer-socials{order:1;width:100%}
-}
-@media(max-width:600px){
-  .contact-footer .footer-socials{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;order:0}
-  .contact-footer{flex-direction:column;align-items:flex-start;gap:12px}
-}
+.case-footer{border-top:1px solid var(--line);padding-block:28px;color:var(--soft);flex-wrap:wrap}
 .case-footer{margin-top:58px}
 .case-hero h1{font-size:clamp(36px,5.6vw,80px);max-width:23ch;letter-spacing:-.055em}
 .case-impact{margin-top:24px;display:grid;color:var(--mint);font-size:22px}
