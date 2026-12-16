@@ -2,25 +2,15 @@
 
 import { Children, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import type { Locale } from "./i18n";
-
-const controls = {
-  en: { previous: "Previous project", next: "Next project" },
-  es: { previous: "Proyecto anterior", next: "Proyecto siguiente" },
-  pt: { previous: "Projeto anterior", next: "Próximo projeto" },
-};
 
 type Props = {
-  locale: Locale;
   children: ReactNode;
   label: string;
   labels: string[];
 };
 
-export default function ProjectsCarousel({ children, label, labels, locale }: Props) {
+export default function ProjectsCarousel({ children, label, labels }: Props) {
   const count = labels.length;
-  const { previous, next } = controls[locale];
   const [active, setActive] = useState(0);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const lastWheel = useRef(-Infinity);
@@ -69,18 +59,6 @@ export default function ProjectsCarousel({ children, label, labels, locale }: Pr
           </div>
         ))}
       </div>
-      {count > 1 && (
-        <>
-          <button type="button" className="carousel-arrow previous" aria-label={previous}
-            title={previous} onClick={() => move(-1)}>
-            <ChevronLeft aria-hidden="true" />
-          </button>
-          <button type="button" className="carousel-arrow next" aria-label={next}
-            title={next} onClick={() => move(1)}>
-            <ChevronRight aria-hidden="true" />
-          </button>
-        </>
-      )}
       {count > 1 && (
         <div className="projects-carousel-dots" role="group" aria-label={label}>
           {labels.map((title, i) => (

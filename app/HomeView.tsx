@@ -23,7 +23,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
 
   return (
     <main id="top">
-      <nav className="nav shell" aria-label={copy.nav.main}>
+      <nav className="nav" aria-label={copy.nav.main}>
         <a className="wordmark" href="#top" aria-label="Jose Manuel Fernández home">
           <Image src="/profile.jpeg" alt="Jose Manuel Fernández" width={40} height={40} className="wordmark-avatar" />
           <span>&lt;</span>JMF<span>/&gt;</span>
@@ -68,7 +68,6 @@ export default function HomeView({ locale }: { locale: Locale }) {
           </div>
         </header>
         <ProjectsCarousel
-          locale={locale}
           label={copy.nav.work}
           labels={translatedProjects.map((project) => project.title)}
         >
