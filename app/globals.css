@@ -50,6 +50,7 @@ main{--section-space:clamp(76px,9vw,128px)}
 }
 .status i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 5px #62efc014,0 0 15px #62efc060;margin-left:4px}
 .intro h1{font-size:clamp(54px,6.65vw,94px);line-height:1.01;letter-spacing:-.065em;margin:23px 0 16px;font-weight:800}
+.intro p strong{color:var(--mint);font-weight:700;white-space:nowrap}
 .intro h2{font-size:clamp(24px,2.45vw,36px);font-weight:600;letter-spacing:-.035em}
 .intro p,.services-hero-copy,.case-dek{font-size:clamp(16px,1.36vw,19px)}
 .intro p,.services-hero-copy,.case-dek{max-width:49ch;margin-top:19px}
@@ -61,12 +62,6 @@ main{--section-space:clamp(76px,9vw,128px)}
 .primary:hover,.button:hover,.whatsapp-link:hover{background:#9bffdc}
 .secondary:hover,.text-link:hover,.nav-contact:hover{background:#62efc00c;border-color:var(--mint)}
 .stack{width:110%;margin-left:-5%;background:radial-gradient(ellipse,#134d444d,transparent 69%)}
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
-.stats-grid{border-block:1px solid var(--line);padding:31px 0}
-.stat{display:grid;gap:8px;padding:0 10%;border-left:1px solid var(--line);align-content:start}
-.stat:first-child{padding-left:0;border:0}
-.stat strong{font-size:35px;line-height:1.1;letter-spacing:-.045em}
-.stat span{font-size:14px;color:var(--soft);max-width:24ch;line-height:1.45}
 .section{padding-block:var(--section-space)}
 .case-hero{padding-block:clamp(66px,7.4vw,110px)}
 .section-heading{margin-bottom:42px}
@@ -139,8 +134,6 @@ li::before{content:"✓";margin-right:9px;color:var(--mint)}
 .hero{padding-top:48px;gap:6px}
 .intro h1{font-size:clamp(43px,12.5vw,74px)}
 .stack{width:min(98%,430px);margin:auto}
-.stats-grid{grid-template-columns:1fr 1fr;row-gap:30px}
-.stat:nth-child(odd){border:0;padding-left:0}
 .section-heading{display:grid}
 .case-architecture{gap:6px}
 .case-architecture span{padding:6px;font-size:12px}
@@ -149,8 +142,6 @@ li::before{content:"✓";margin-right:9px;color:var(--mint)}
 .services-grid,.capabilities-grid{grid-template-columns:1fr}
 .primary,.secondary,.button,.text-link{font-size:13px;padding:11px 13px}
 .actions{gap:9px}
-.stat strong{font-size:29px}
-.stat span{font-size:13px}
 .wordmark{font-size:18px}
 .nav{min-height:72px}
 }

@@ -30,11 +30,6 @@ function Availability({ locale }: { locale: Locale }) {
 export default function HomeView({ locale }: { locale: Locale }) {
   const copy = dictionaries[locale];
   const translatedProjects = getProjects(locale);
-  const role = {
-    en: "Full-stack software developer",
-    es: "Desarrollador de software full-stack",
-    pt: "Desenvolvedor de software full-stack",
-  }[locale];
 
   const menu = menuCopy[locale];
   const labels = { ...copy.nav, connect: menu.connect };
@@ -179,9 +174,10 @@ export default function HomeView({ locale }: { locale: Locale }) {
         <div className="intro">
           <Availability locale={locale} />
           <h1>Jose Manuel<br/>Fernández<span>.</span></h1>
-          <h2>{role}</h2>
-          <p>{copy.aboutP1}</p>
-          <p>{copy.aboutP2}</p>
+          <h2 lang="en">Senior Full-Stack Developer</h2>
+          {copy.about.map(([before, highlight, after]) => (
+            <p key={highlight}>{before} <strong>{highlight}</strong> {after}</p>
+          ))}
         </div>
         <Stack />
       </section>
