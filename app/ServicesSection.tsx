@@ -1,6 +1,7 @@
 import { LayoutDashboard, Mail, MessageCircle, MessagesSquare, Workflow } from "lucide-react";
 import { dictionaries, type Locale } from "./i18n";
 import { WhatsAppIcon } from "./SocialIcons";
+import { contact } from "./contact";
 
 const servicesCopy = {
   es: {
@@ -40,7 +41,7 @@ const icons = [MessageCircle, MessagesSquare, Workflow, LayoutDashboard];
 export default function ServicesSection({ locale }: { locale: Locale }) {
   const text = servicesCopy[locale];
   const message = encodeURIComponent(text.message);
-  const email = `mailto:josemfer.c@gmail.com?subject=${encodeURIComponent(text.eyebrow)}&body=${message}`;
+  const email = `mailto:${contact.email}?subject=${encodeURIComponent(text.eyebrow)}&body=${message}`;
 
   return (
     <section className="section shell business-services" id="services" aria-labelledby="services-title">
@@ -50,7 +51,7 @@ export default function ServicesSection({ locale }: { locale: Locale }) {
         <p className="services-hero-copy">{text.intro}</p>
         <p className="service-invite">{text.invite}</p>
         <div className="service-actions">
-          <a href={`https://wa.me/5515981611012?text=${message}`} target="_blank" rel="noreferrer"
+          <a href={`${contact.whatsapp}?text=${message}`} target="_blank" rel="noreferrer"
             aria-label={text.start} title={text.start}>
             <WhatsAppIcon />
           </a>

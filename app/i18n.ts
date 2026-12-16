@@ -2,6 +2,27 @@ import { capabilities, projects, services } from "./data";
 
 export type Locale = "en" | "es" | "pt";
 
+export const contactCopy = {
+  en: {
+    title: "Let’s work together.",
+    invite: "Have a project in mind or an opportunity to discuss?",
+    download: "Download CV", email: "Email", home: "Back to top",
+    open: "Open contact options", close: "Close contact options",
+  },
+  es: {
+    title: "Trabajemos juntos.",
+    invite: "¿Tienes un proyecto en mente o una oportunidad de la que quieras hablar?",
+    download: "Descargar CV", email: "Correo", home: "Volver al inicio",
+    open: "Abrir opciones de contacto", close: "Cerrar opciones de contacto",
+  },
+  pt: {
+    title: "Vamos trabalhar juntos?",
+    invite: "Tem um projeto em mente ou quer conversar sobre uma oportunidade?",
+    download: "Baixar currículo", email: "E-mail", home: "Voltar ao início",
+    open: "Abrir opções de contato", close: "Fechar opções de contato",
+  },
+} satisfies Record<Locale, Record<string, string>>;
+
 export const localeLabels: Record<Locale, string> = { en: "EN-US", es: "ES-US", pt: "PT-BR" };
 
 type Copy = {

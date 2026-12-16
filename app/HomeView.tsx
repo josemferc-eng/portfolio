@@ -11,6 +11,7 @@ import ServicesSection from "./ServicesSection";
 import SmoothScroll from "./SmoothScroll";
 import SocialFab from "./SocialFab";
 import Stack from "./Stack";
+import Footer from "./Footer";
 
 const capabilityIcons = [Blocks, MonitorSmartphone, Server, Cloud, BrainCircuit, ShieldCheck];
 
@@ -63,7 +64,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
   }, [activeSection]);
 
   return (
-    <main id="top">
+    <div id="top">
       <SmoothScroll />
       <nav className="nav" aria-label={copy.nav.main}>
         <a className="wordmark" href="#top" aria-label="Jose Manuel Fernández home">
@@ -107,6 +108,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
         </div>
       </nav>
 
+      <main>
       <section className="hero shell" id="about">
         <div className="intro">
           <div className="status">
@@ -164,7 +166,9 @@ export default function HomeView({ locale }: { locale: Locale }) {
 
       <ServicesSection locale={locale} />
 
-      <SocialFab />
-    </main>
+      </main>
+      <Footer locale={locale} />
+      <SocialFab locale={locale} />
+    </div>
   );
 }

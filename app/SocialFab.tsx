@@ -1,16 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Mail, Share2, X } from "lucide-react";
-import { GitHubIcon, WhatsAppIcon } from "./SocialIcons";
+import { MessagesSquare, X } from "lucide-react";
+import { contactLinks } from "./contact";
+import { contactCopy, type Locale } from "./i18n";
 
-const items = [
-  { label: "GitHub", href: "https://github.com/josemcarbo", icon: GitHubIcon },
-  { label: "WhatsApp", href: "https://wa.me/5515981611012", icon: WhatsAppIcon },
-  { label: "Email", href: "mailto:josemfer.c@gmail.com", icon: Mail },
-];
-
-export default function SocialFab() {
+export default function SocialFab({ locale }: { locale: Locale }) {
+  const text = contactCopy[locale];
+  const toggle = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -20,7 +17,10 @@ export default function SocialFab() {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggle.current?.focus({ preventScroll: true });
+      }
     };
     document.addEventListener("mousedown", onDocMouseDown);
     document.addEventListener("keydown", onKeyDown);
@@ -31,11 +31,26 @@ export default function SocialFab() {
   }, [open]);
 
   return (
-    <div className="social-fab" ref={ref}>
+    <div className="social-fab" ref={ref} onBlur={(event) => {
+      if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+    }}>
+      <button
+        ref={toggle}
+        type="button"
+        className="social-fab-toggle"
+        onClick={() => setOpen((value) => !value)}
+        aria-expanded={open}
+        aria-controls="social-fab-menu"
+        aria-label={open ? text.close : text.open}
+        title={open ? text.close : text.open}
+      >
+        {open ? <X aria-hidden /> : <MessagesSquare aria-hidden />}
+      </button>
       <div className="social-fab-menu" id="social-fab-menu" hidden={!open}>
-        {items.map(({ label, href, icon: Icon }) => (
+        {contactLinks(text.email).map(({ label, href, icon: Icon }) => (
           <a
-            key={label}
+            key={href}
+            title={label}
             className="social-fab-link"
             href={href}
             target={href.startsWith("http") ? "_blank" : undefined}
@@ -46,16 +61,6 @@ export default function SocialFab() {
           </a>
         ))}
       </div>
-      <button
-        type="button"
-        className="social-fab-toggle"
-        onClick={() => setOpen((value) => !value)}
-        aria-expanded={open}
-        aria-controls="social-fab-menu"
-        aria-label={open ? "Close social links" : "Open social links"}
-      >
-        {open ? <X aria-hidden="true" size={22} /> : <Share2 aria-hidden="true" size={22} />}
-      </button>
     </div>
   );
 }
