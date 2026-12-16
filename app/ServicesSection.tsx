@@ -9,9 +9,9 @@ import { WorkflowDemo, OrdersDemo } from "./BusinessDemos";
 const servicesCopy = {
   es: {
     eyebrow: "Servicios para ti",
-    title: "¿Qué tarea te gustaría",
-    emphasis: "automatizar?",
-    intro: "Desarrollo soluciones a medida para atender a tus clientes, conectar tus herramientas y simplificar la gestión de tu negocio.",
+    title: "¿Cómo puedo",
+    emphasis: "ayudarte?",
+    intro: "Desarrollo soluciones digitales a medida para mejorar la atención a tus clientes, simplificar tus procesos y facilitar el crecimiento de tu negocio.",
     demoLabel: "En acción",
     whatsappName: "Atención al cliente",
     whatsappOnline: "en línea",
@@ -30,9 +30,9 @@ const servicesCopy = {
   },
   pt: {
     eyebrow: "Serviços para você",
-    title: "Qual tarefa você gostaria de",
-    emphasis: "automatizar?",
-    intro: "Desenvolvo soluções sob medida para atender seus clientes, conectar suas ferramentas e simplificar a gestão do seu negócio.",
+    title: "Como posso",
+    emphasis: "ajudar você?",
+    intro: "Desenvolvo soluções digitais sob medida para melhorar o atendimento aos seus clientes, simplificar processos e ajudar seu negócio a crescer.",
     demoLabel: "Na prática",
     whatsappName: "Atendimento",
     whatsappOnline: "online",
@@ -51,9 +51,9 @@ const servicesCopy = {
   },
   en: {
     eyebrow: "Services for you",
-    title: "What task would you like to",
-    emphasis: "automate?",
-    intro: "I build custom software to help you serve customers, connect your tools and manage day-to-day operations.",
+    title: "How can I",
+    emphasis: "help you?",
+    intro: "I build custom digital solutions to improve customer service, simplify daily operations and help your business grow.",
     demoLabel: "In action",
     whatsappName: "Customer support",
     whatsappOnline: "online",

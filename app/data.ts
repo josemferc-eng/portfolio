@@ -555,8 +555,8 @@ export const capabilities = [
 ];
 
 export const services = [
-  { number: "01", title: "WhatsApp bots", description: "A bot answers questions about prices and hours, collects customer details and sends you the booking request.", examples: ["Frequently asked questions", "Lead qualification", "Booking requests"], accent: "green" },
-  { number: "02", title: "Website chat widgets", description: "Your website chat answers product questions and hands the conversation over to your team when needed.", examples: ["Product and service questions", "Lead capture", "Human handoff"], accent: "blue" },
-  { number: "03", title: "Business integrations", description: "Each website inquiry creates a contact in your CRM and alerts your team by WhatsApp or email.", examples: ["Forms to WhatsApp", "CRM and email sync", "Notifications and reports"], accent: "orange" },
-  { number: "04", title: "Systems for your business", description: "One dashboard tracks orders, payments and open tasks so your team can stop updating multiple spreadsheets.", examples: ["Dashboards", "Simple customer portals", "Custom workflows"], accent: "violet" },
+  { number: "01", title: "WhatsApp support and bookings", description: "Answer common questions, share pricing and availability, and let customers book appointments automatically, even outside business hours.", examples: ["Frequently asked questions", "Lead qualification", "Booking requests"], accent: "green" },
+  { number: "02", title: "Website customer support", description: "Turn website visits into business opportunities with an assistant that answers questions, collects contact details and connects visitors with your team.", examples: ["Product and service questions", "Lead capture", "Human handoff"], accent: "blue" },
+  { number: "03", title: "Workflow automation and integrations", description: "Connect the tools you already use to reduce duplicate data entry, keep information up to date and notify your team automatically.", examples: ["Forms to WhatsApp", "CRM and email sync", "Notifications and reports"], accent: "orange" },
+  { number: "04", title: "Custom business software", description: "Manage orders, payments, inventory and customers in a system built around your workflow. Track performance and make decisions with up-to-date information.", examples: ["Dashboards", "Simple customer portals", "Custom workflows"], accent: "violet" },
 ];
