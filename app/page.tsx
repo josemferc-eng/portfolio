@@ -8,7 +8,7 @@ function detectLocale() {
     const base = language.toLowerCase().split("-")[0];
     if (base === "es" || base === "pt" || base === "en") return base;
   }
-  return "en";
+  return "pt";
 }
 
 export default function RootPage() {

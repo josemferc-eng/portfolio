@@ -13,7 +13,7 @@ function fromLanguage(header) {
 function fromCountry(country) {
   if (ptCountries.has(country)) return "pt";
   if (esCountries.has(country)) return "es";
-  return "en";
+  return "pt"; // default locale
 }
 
 export default {
