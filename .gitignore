@@ -24,6 +24,11 @@ yarn-error.log*
 .env*
 !.env.example
 
+# local email sender (never commit credentials, template, or script)
+/send-email.local.ts
+/email-template.local.html
+/.env.email.local
+
 # vercel
 .vercel
 
@@ -50,6 +55,8 @@ CLAUDE.local.md
 
 # business data (kept local only)
 *.csv
+negocios_100km.json
+negocios_100km.full.json
 businesses_praia_grande_100km_sources.md
 REFERENCIAS.md
 
