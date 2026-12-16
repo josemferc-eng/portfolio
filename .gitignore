@@ -52,3 +52,6 @@ CLAUDE.local.md
 *.csv
 businesses_praia_grande_100km_sources.md
 REFERENCIAS.md
+
+# wrangler local state
+.wrangler/

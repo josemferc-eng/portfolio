@@ -6,6 +6,11 @@
 }
 #about{scroll-margin-top:86px}
 body{margin:0;background:var(--bg);color:#f6f9fb;font:500 16px/1.6 Manrope,Arial,sans-serif}
+*{scrollbar-width:thin;scrollbar-color:var(--mint) var(--bg)}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--mint);border-radius:999px}
+::-webkit-scrollbar-thumb:hover{background:#9bffdc}
 a{color:inherit;text-decoration:none;transition:color .2s,background .2s,border-color .2s}
 a:hover,.active,.wordmark span,.intro h1 span,.intro h2,.impact,.project-arrow,.eyebrow,.service-top,.process-steps strong{color:var(--mint)}
 .impact{font-weight:500;font-size:12px;line-height:1.3}
@@ -238,7 +243,7 @@ li::before{content:"✓";margin-right:9px;color:var(--mint)}
 .project-card-approach{font-size:14px;line-height:1.6}
 .project-team-link{color:var(--mint);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .project-team-link:hover{color:#9bffdc;text-decoration-thickness:2px}
-.social-fab{position:fixed;right:20px;bottom:20px;z-index:1000;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.social-fab{position:fixed;right:36px;bottom:20px;z-index:1000;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .social-fab-toggle{position:relative;display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border:0;border-radius:50%;background:var(--mint);color:#06201d;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.45);transition:transform .2s,filter .2s}
 .social-fab-toggle svg{position:relative;z-index:1}
 .social-fab-toggle::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--mint);opacity:0;pointer-events:none}
