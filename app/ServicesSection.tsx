@@ -12,7 +12,7 @@ const servicesCopy = {
     invite: "Cuéntame qué te quita tiempo y vemos juntos por dónde empezar.",
     start: "Hablar por WhatsApp",
     email: "Enviar un email",
-    message: "Hola Jose, me gustaría conversar contigo sobre mi proyecto.",
+    message: "Hola, Jose. Me gustaría automatizar una tarea de mi negocio. ¿Podemos revisar cómo la hacemos hoy?",
   },
   pt: {
     eyebrow: "Serviços para você",
@@ -22,7 +22,7 @@ const servicesCopy = {
     invite: "Me conte o que toma seu tempo e vamos descobrir juntos por onde começar.",
     start: "Falar pelo WhatsApp",
     email: "Enviar um e-mail",
-    message: "Olá Jose, gostaria de conversar com você sobre o meu projeto.",
+    message: "Olá, Jose! Gostaria de automatizar uma tarefa da minha empresa. Podemos conversar sobre como ela funciona hoje?",
   },
   en: {
     eyebrow: "Services for you",
@@ -32,7 +32,7 @@ const servicesCopy = {
     invite: "Tell me what takes up your time and we’ll find a place to start together.",
     start: "Chat on WhatsApp",
     email: "Send an email",
-    message: "Hi Jose, I’d like to talk to you about my project.",
+    message: "Hi Jose, I’d like to automate a task in my business. Can we talk about how it works today?",
   },
 };
 
