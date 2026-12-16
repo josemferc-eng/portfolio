@@ -264,7 +264,12 @@ li::before{content:"✓";margin-right:9px;color:var(--mint)}
 .project-team-link{color:var(--mint);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .project-team-link:hover{color:#9bffdc;text-decoration-thickness:2px}
 .social-fab{position:fixed;right:20px;bottom:20px;z-index:1000;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
-.social-fab-toggle{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border:0;border-radius:50%;background:var(--mint);color:#06201d;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.45);transition:transform .2s,filter .2s}
+.social-fab-toggle{position:relative;display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border:0;border-radius:50%;background:var(--mint);color:#06201d;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.45);transition:transform .2s,filter .2s}
+.social-fab-toggle svg{position:relative;z-index:1}
+.social-fab-toggle::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--mint);opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  .social-fab-toggle::after{animation:availability-pulse 2s ease-out infinite}
+}
 .social-fab-toggle:hover{filter:brightness(1.08);transform:translateY(-2px)}
 .social-fab-toggle:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
 .social-fab-menu{display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 16px 40px rgba(0,0,0,.5)}
