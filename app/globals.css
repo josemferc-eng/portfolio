@@ -50,8 +50,8 @@ main{--section-space:clamp(76px,9vw,128px)}
 .intro p,.services-hero-copy,.case-dek{font-size:clamp(16px,1.36vw,19px)}
 .intro p,.services-hero-copy,.case-dek{max-width:49ch;margin-top:19px}
 .actions,.service-actions,.contact-choices{margin-top:32px;flex-wrap:wrap;gap:14px}
-.service-actions a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:var(--mint);border:1px solid var(--line);background:var(--panel)}
-.service-actions a:hover,.service-actions a:focus-visible{border-color:var(--mint);background:#62efc014}
+.service-actions a{display:grid;place-items:center;width:44px;height:44px;color:var(--mint)}
+.service-actions a:hover,.service-actions a:focus-visible{color:#9bffdc}
 .primary,.secondary,.button,.text-link,.contact-email,.case-footer a{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;border-radius:9px;padding:12px 21px;font-size:14px;font-weight:800;border:1px solid #38464f}
 .primary,.button,.whatsapp-link,.primary:hover,.button:hover,.whatsapp-link:hover{color:#062119;background:var(--mint);border-color:transparent}
 .primary:hover,.button:hover,.whatsapp-link:hover{background:#9bffdc}
