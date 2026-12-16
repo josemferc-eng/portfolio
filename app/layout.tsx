@@ -3,7 +3,6 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://josemfer.dev"),
-  title: "Jose Manuel Fernández — Full-stack software developer",
   description:
     "Full-stack software developer building web, mobile and AI-powered products from interface to cloud infrastructure.",
   keywords: ["full-stack developer", "React", "AWS", "TypeScript", "AI", "Node.js"],
@@ -19,7 +18,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {/* React hoists this to <head>; kept out of the metadata boundary so route changes don't blank it */}
+        <title>Jose Manuel Fernández — Full-stack software developer</title>
+        {children}
+      </body>
     </html>
   );
 }

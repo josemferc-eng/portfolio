@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Globe } from "lucide-react";
 import type { Locale } from "./i18n";
@@ -16,7 +17,13 @@ type Props = {
 export default function LanguageSwitcher({ items, current, ariaLabel }: Props) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const router = useRouter();
   const currentItem = items.find((i) => i.locale === current) ?? items[0];
+
+  useEffect(() => {
+    // the menu only renders when open, so prefetch the targets once up front
+    items.forEach((item) => router.prefetch(item.href));
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -49,7 +56,8 @@ export default function LanguageSwitcher({ items, current, ariaLabel }: Props) {
               role="option"
               aria-selected={item.locale === current}
               className={item.locale === current ? "lang-switcher-option active" : "lang-switcher-option"}
-              href={window.location.hash === "#services" ? item.href + "#services" : item.href}
+              href={item.href}
+              scroll={false}
               onClick={() => setOpen(false)}
             >
               {item.label}

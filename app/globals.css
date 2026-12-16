@@ -1,9 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 :root{color-scheme:dark;--bg:#090e12;--panel:#10171d;--line:#243038;--mint:#62efc0;--soft:#abb8c3}
 *{box-sizing:border-box}
-@media(prefers-reduced-motion:no-preference){
-  html{scroll-behavior:smooth}
-}
 #about{scroll-margin-top:86px}
 body{margin:0;background:var(--bg);color:#f6f9fb;font:500 16px/1.6 Manrope,Arial,sans-serif}
 *{scrollbar-width:thin;scrollbar-color:var(--mint) var(--bg)}
@@ -30,6 +27,9 @@ p,li{color:var(--soft)}
 .wordmark{font-size:23px;letter-spacing:-.06em;font-weight:800;display:inline-flex;align-items:center}
 .wordmark-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;margin-right:16px;flex-shrink:0}
 .nav-links{gap:clamp(16px,2.5vw,36px);color:#c3cdd5}
+.nav-links{position:relative}
+.nav-indicator{position:absolute;left:0;height:2px;border-radius:999px;background:var(--mint);pointer-events:none;transition:transform .3s cubic-bezier(.4,0,.2,1),width .3s cubic-bezier(.4,0,.2,1),opacity .2s ease}
+@media(prefers-reduced-motion:reduce){.nav-indicator{transition:none}}
 .nav-contact{order:2;border:1px solid #4e9883;color:var(--mint);border-radius:9px;padding:9px 17px}
 .nav-email,.nav-whatsapp{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:9px;color:var(--mint);background:transparent;border:1px solid var(--mint);cursor:pointer}
 .nav-email:hover,.nav-whatsapp:hover{background:#62efc00c;border-color:var(--mint)}
@@ -258,3 +258,8 @@ li::before{content:"✓";margin-right:9px;color:var(--mint)}
 .social-fab-link{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:9px;font-size:14px;font-weight:700;color:var(--soft);white-space:nowrap}
 .social-fab-link:hover{background:rgba(255,255,255,.06);color:#f6f9fb}
 .social-fab svg{width:20px;height:20px}
+html.lenis,html.lenis body{height:auto}
+.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent],.lenis [data-lenis-prevent-wheel],.lenis [data-lenis-prevent-touch],.lenis [data-lenis-prevent-vertical],.lenis [data-lenis-prevent-horizontal]{overscroll-behavior:contain}
+.lenis.lenis-smooth iframe{pointer-events:none}
+.lenis.lenis-autoToggle{transition-property:overflow;transition-duration:1ms;transition-behavior:allow-discrete}

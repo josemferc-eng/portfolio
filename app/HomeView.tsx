@@ -1,12 +1,14 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import { Blocks, BrainCircuit, Cloud, MapPin, MonitorSmartphone, Server, ShieldCheck } from "lucide-react";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { dictionaries, getProjects, localeLabels, type Locale } from "./i18n";
 import ProjectsCarousel from "./ProjectsCarousel";
 import ProjectCard from "./ProjectCard";
 import ServicesSection from "./ServicesSection";
+import SmoothScroll from "./SmoothScroll";
 import SocialFab from "./SocialFab";
 import Stack from "./Stack";
 
@@ -21,18 +23,78 @@ export default function HomeView({ locale }: { locale: Locale }) {
     pt: "Desenvolvedor de software full-stack",
   }[locale];
 
+  const [activeSection, setActiveSection] = useState("about");
+  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const [indicator, setIndicator] = useState<{ left: number; top: number; width: number } | null>(null);
+
+  useEffect(() => {
+    const ids = ["about", "work", "capabilities", "services"];
+    const update = () => {
+      const marker = window.innerHeight * 0.45;
+      let current = ids[0];
+      for (const id of ids) {
+        const element = document.getElementById(id);
+        if (element && element.getBoundingClientRect().top <= marker) current = id;
+      }
+      setActiveSection(current);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  useEffect(() => {
+    const update = () => {
+      const element = linkRefs.current[activeSection];
+      if (!element) return;
+      setIndicator({
+        left: element.offsetLeft,
+        top: element.offsetTop + element.offsetHeight + 4,
+        width: element.offsetWidth,
+      });
+    };
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, [activeSection]);
+
   return (
     <main id="top">
+      <SmoothScroll />
       <nav className="nav" aria-label={copy.nav.main}>
         <a className="wordmark" href="#top" aria-label="Jose Manuel Fernández home">
           <Image src="/profile.jpeg" alt="Jose Manuel Fernández" width={40} height={40} className="wordmark-avatar" />
           <span>&lt;</span>JMF<span>/&gt;</span>
         </a>
         <div className="nav-links">
-          <a href="#about">{copy.nav.about}</a>
-          <a href="#work">{copy.nav.work}</a>
-          <a href="#capabilities">{copy.nav.capabilities}</a>
-          <a href="#services">{copy.nav.services}</a>
+          <span
+            className="nav-indicator"
+            style={{
+              transform: `translateX(${indicator?.left ?? 0}px)`,
+              top: indicator?.top ?? 0,
+              width: indicator?.width ?? 0,
+              opacity: indicator ? 1 : 0,
+            }}
+          />
+          {([
+            ["about", copy.nav.about],
+            ["work", copy.nav.work],
+            ["capabilities", copy.nav.capabilities],
+            ["services", copy.nav.services],
+          ] as const).map(([id, label]) => (
+            <a
+              key={id}
+              ref={(element) => { linkRefs.current[id] = element; }}
+              href={`#${id}`}
+              aria-current={activeSection === id ? "location" : undefined}
+            >
+              {label}
+            </a>
+          ))}
           <LanguageSwitcher
             current={locale}
             ariaLabel="Language"
