@@ -86,6 +86,7 @@ main{--section-space:clamp(76px,9vw,128px)}
 .art-visual{grid-row:1;display:grid;place-items:center;background-color:#141d26;background-position:top center;background-repeat:no-repeat;background-size:cover;color:var(--soft)}
 .art-dstaff .art-visual,.art-remake .art-visual,.art-florktools .art-visual,.art-dumpfun .art-visual{background-position:center top}
 .art-realtime-ai-conversations .art-visual{background-position:center top}
+@media(max-width:520px){.art-omnichannel-support-platform .art-visual{background-position:left top}}
 .art-visual span{font-size:clamp(29px,4vw,56px);font-weight:800;letter-spacing:-.05em}
 .art-project-discovery-marketplace{background:radial-gradient(circle at 70% 100%,#395777,transparent 70%),#142031}
 .art-remake{background:linear-gradient(to top,var(--panel) 0%,rgba(16,23,29,.92) 45%,rgba(16,23,29,0) 100%)}
