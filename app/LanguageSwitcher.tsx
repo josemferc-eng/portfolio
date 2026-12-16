@@ -1,68 +1,95 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Globe } from "lucide-react";
-import type { Locale } from "./i18n";
-
-type Item = { locale: Locale; label: string; href: string };
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { Check, ChevronDown, Globe } from "lucide-react";
+import { languages, menuCopy, type Locale } from "./i18n";
 
 type Props = {
-  items: Item[];
   current: Locale;
-  ariaLabel?: string;
+  section: "about" | "work" | "capabilities" | "services" | "connect";
 };
 
-export default function LanguageSwitcher({ items, current, ariaLabel }: Props) {
+function destination(section: Props["section"]) {
+  const hash = window.location.hash;
+  if (section === "about") return hash === "#top" || hash === "#about" ? hash : "";
+  if (section === "services" && hash === "#contact") return hash;
+  return `#${section}`;
+}
+
+export default function LanguageSwitcher({ current, section }: Props) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const router = useRouter();
-  const currentItem = items.find((i) => i.locale === current) ?? items[0];
-
-  useEffect(() => {
-    // the menu only renders when open, so prefetch the targets once up front
-    items.forEach((item) => router.prefetch(item.href));
-  }, []);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const label = menuCopy[current].language;
+  const code = current.toUpperCase();
+  const hash = open ? destination(section) : "";
 
   useEffect(() => {
     if (!open) return;
-    const onDocMouseDown = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    const outside = (event: PointerEvent) => {
+      if (!ref.current?.contains(event.target as Node)) setOpen(false);
     };
-    document.addEventListener("mousedown", onDocMouseDown);
-    return () => document.removeEventListener("mousedown", onDocMouseDown);
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
   }, [open]);
 
+  function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key === "Escape" && open) {
+      setOpen(false);
+      trigger.current?.focus({ preventScroll: true });
+      return;
+    }
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    event.preventDefault();
+    const direction = event.key === "ArrowDown" ? 1 : -1;
+    setOpen(true);
+    requestAnimationFrame(() => {
+      const links = Array.from(ref.current?.querySelectorAll("a") ?? []);
+      if (!links.length) return;
+      const index = links.findIndex(link => link === document.activeElement);
+      const next = index < 0 ? (direction > 0 ? 0 : links.length - 1)
+        : (index + direction + links.length) % links.length;
+      links[next].focus();
+    });
+  }
+
   return (
-    <div className="lang-switcher" ref={ref} onBlur={(event) => {
+    <div className="lang-switcher" ref={ref} onKeyDown={onKeyDown} onBlur={(event) => {
       if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
     }}>
       <button
+        ref={trigger}
         type="button"
         className="lang-switcher-trigger"
-        aria-haspopup="listbox"
+        aria-controls={open ? "language-options" : undefined}
         aria-expanded={open}
-        aria-label={ariaLabel ?? "Select language"}
-        onClick={() => setOpen((v) => !v)}
+        aria-label={`${label} · ${code}`}
+        onClick={() => setOpen(value => !value)}
       >
         <Globe size={14} aria-hidden />
-        <span className="lang-switcher-current">{currentItem?.label ?? current.toUpperCase()}</span>
+        <span className="lang-switcher-current">{code}</span>
         <ChevronDown size={14} aria-hidden className={open ? "lang-switcher-chevron open" : "lang-switcher-chevron"} />
       </button>
       {open && (
-        <div className="lang-switcher-menu" role="listbox" aria-label={ariaLabel ?? "Select language"}>
-          {items.map((item) => (
+        <div id="language-options" className="lang-switcher-menu" role="group" aria-label={label}>
+          {languages.map(({ locale, name, lang }) => (
             <Link
-              key={item.locale}
-              role="option"
-              aria-selected={item.locale === current}
-              className={item.locale === current ? "lang-switcher-option active" : "lang-switcher-option"}
-              href={item.href}
-              scroll={false}
-              onClick={() => setOpen(false)}
+              key={locale}
+              lang={lang}
+              hrefLang={lang}
+              aria-current={locale === current ? "true" : undefined}
+              className="lang-switcher-option"
+              href={`/${locale}${hash}`}
+              onClick={event => {
+                if (locale === current) event.preventDefault();
+                setOpen(false);
+                trigger.current?.focus({ preventScroll: true });
+              }}
             >
-              {item.label}
+              <span aria-hidden="true">{locale.toUpperCase()}</span>
+              {name}
+              {locale === current && <Check size={16} aria-hidden />}
             </Link>
           ))}
         </div>

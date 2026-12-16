@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { ProjectSelection } from "./ProjectsCarousel";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://josemfer.dev"),
@@ -21,7 +22,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         {/* React hoists this to <head>; kept out of the metadata boundary so route changes don't blank it */}
         <title>Jose Manuel Fernández — Full-stack software developer</title>
-        {children}
+        <ProjectSelection>{children}</ProjectSelection>
       </body>
     </html>
   );

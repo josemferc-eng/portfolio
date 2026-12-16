@@ -1,22 +1,33 @@
 "use client";
 
-import { Children, useRef, useState } from "react";
+import { Children, createContext, useContext, useRef, useState } from "react";
 import type { ReactNode } from "react";
+import type { Project } from "./i18n";
+
+const Selection = createContext<{ slug: string; select: (slug: string) => void } | null>(null);
+
+// The root layout stays mounted when the visitor switches languages.
+export function ProjectSelection({ children }: { children: ReactNode }) {
+  const [slug, select] = useState("");
+  return <Selection.Provider value={{ slug, select }}>{children}</Selection.Provider>;
+}
 
 type Props = {
   children: ReactNode;
   label: string;
-  labels: string[];
+  projects: Pick<Project, "slug" | "title">[];
 };
 
-export default function ProjectsCarousel({ children, label, labels }: Props) {
-  const count = labels.length;
-  const [active, setActive] = useState(0);
+export default function ProjectsCarousel({ children, label, projects }: Props) {
+  const selection = useContext(Selection);
+  if (!selection) throw new Error("ProjectsCarousel requires ProjectSelection");
+  const count = projects.length;
+  const active = Math.max(0, projects.findIndex(project => project.slug === selection.slug));
   const touch = useRef<{ x: number; y: number } | null>(null);
   const lastWheel = useRef(-Infinity);
 
   const move = (direction: number) => {
-    if (count > 1) setActive((index) => (index + direction + count) % count);
+    if (count > 1) selection.select(projects[(active + direction + count) % count].slug);
   };
 
   return (
@@ -61,15 +72,15 @@ export default function ProjectsCarousel({ children, label, labels }: Props) {
       </div>
       {count > 1 && (
         <div className="projects-carousel-dots" role="group" aria-label={label}>
-          {labels.map((title, i) => (
+          {projects.map(({ slug, title }, i) => (
             <button
-              key={i}
+              key={slug}
               type="button"
               className={i === active ? "projects-carousel-dot active" : "projects-carousel-dot"}
               aria-label={title}
               title={title}
               aria-current={i === active}
-              onClick={() => setActive(i)}
+              onClick={() => selection.select(slug)}
             />
           ))}
         </div>

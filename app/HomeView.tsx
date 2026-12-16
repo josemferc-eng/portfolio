@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { ArrowDown, ArrowUp, Blocks, BrainCircuit, Cloud, MapPin, MonitorSmartphone, Server, ShieldCheck } from "lucide-react";
 import LanguageSwitcher from "./LanguageSwitcher";
-import { dictionaries, getProjects, localeLabels, menuCopy, type Locale } from "./i18n";
+import { contactCopy, dictionaries, getProjects, menuCopy, type Locale } from "./i18n";
 import ProjectsCarousel from "./ProjectsCarousel";
 import ProjectCard from "./ProjectCard";
 import ServicesSection from "./ServicesSection";
@@ -121,7 +121,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
     <div id="top">
       <SmoothScroll />
       <nav className="nav" aria-label={copy.nav.main}>
-        <a className="wordmark" href="#top" aria-label="Jose Manuel Fernández home">
+        <a className="wordmark" href="#top" aria-label={`Jose Manuel Fernández · ${contactCopy[locale].home}`}>
           <Image src="/profile.jpeg" alt="Jose Manuel Fernández" width={40} height={40} className="wordmark-avatar" />
           <span>&lt;</span>JMF<span>/&gt;</span>
         </a>
@@ -146,15 +146,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
               {labels[id]}
             </a>
           ))}
-          <LanguageSwitcher
-            current={locale}
-            ariaLabel={menu.language}
-            items={[
-              { locale: "en", label: localeLabels.en, href: "/en" },
-              { locale: "es", label: localeLabels.es, href: "/es" },
-              { locale: "pt", label: localeLabels.pt, href: "/pt" },
-            ]}
-          />
+          <LanguageSwitcher current={locale} section={activeSection} />
           <div className="mobile-nav" ref={mobile}>
             <button ref={toggle} className="menu-toggle" type="button"
               aria-label={open ? menu.close : menu.open}
@@ -203,7 +195,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
         </header>
         <ProjectsCarousel
           label={copy.nav.work}
-          labels={translatedProjects.map((project) => project.title)}
+          projects={translatedProjects}
         >
           {translatedProjects.map((project) => (
             <ProjectCard key={project.slug} project={project} />

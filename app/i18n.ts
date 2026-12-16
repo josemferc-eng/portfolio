@@ -29,7 +29,11 @@ export const contactCopy = {
   },
 } satisfies Record<Locale, Record<string, string>>;
 
-export const localeLabels: Record<Locale, string> = { en: "EN-US", es: "ES-US", pt: "PT-BR" };
+export const languages = [
+  { locale: "en", name: "English", lang: "en" },
+  { locale: "es", name: "Español", lang: "es-419" },
+  { locale: "pt", name: "Português (Brasil)", lang: "pt-BR" },
+] as const;
 
 type Copy = {
   nav: { work: string; services: string; capabilities: string; about: string; talk: string; main: string };
