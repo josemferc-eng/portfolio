@@ -7,6 +7,7 @@ import { dictionaries, getProjects, localeLabels, type Locale } from "./i18n";
 import ProjectsCarousel from "./ProjectsCarousel";
 import ProjectCard from "./ProjectCard";
 import ServicesSection from "./ServicesSection";
+import SocialFab from "./SocialFab";
 import Stack from "./Stack";
 
 const capabilityIcons = [Blocks, MonitorSmartphone, Server, Cloud, BrainCircuit, ShieldCheck];
@@ -101,6 +102,8 @@ export default function HomeView({ locale }: { locale: Locale }) {
       </section>
 
       <ServicesSection locale={locale} />
+
+      <SocialFab />
     </main>
   );
 }
