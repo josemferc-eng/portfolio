@@ -1,4 +1,4 @@
-import { capabilities, projects, services } from "./data";
+import { capabilities, projectOrder, projects, services, type PublicProject } from "./data";
 
 export type Locale = "en" | "es" | "pt";
 
@@ -74,9 +74,20 @@ const pt: Copy = {
 
 export const dictionaries: Record<Locale, Copy> = { en, es, pt };
 export function normalizeLocale(value?: string): Locale { return value === "es" || value === "pt" ? value : "en"; }
+
+const projectPositions = new Map<string, number>(projectOrder.map((slug, index) => [slug, index]));
+
+function isPublished(project: (typeof projects)[number]): project is PublicProject {
+  return project.published !== false;
+}
+
 export function getProjects(locale: Locale) {
-  return projects.filter((project) => project.published !== false).map(({copy,...project}, index) => ({
-    ...project, ...copy[locale], number: String(index + 1).padStart(2,"0")
-  }));
+  return projects
+    .filter(isPublished)
+    // future projects without a position keep their relative order at the end
+    .sort((a, b) => (projectPositions.get(a.slug) ?? projectOrder.length) - (projectPositions.get(b.slug) ?? projectOrder.length))
+    .map(({copy,...project}, index) => ({
+      ...project, ...copy[locale], number: String(index + 1).padStart(2,"0")
+    }));
 }
 export type Project = ReturnType<typeof getProjects>[number];
