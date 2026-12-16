@@ -24,7 +24,7 @@ export const projects = [
         
         "description": "I connected an online store to inventory, sales and accounting workflows in Odoo 17.",
         "approach": "I customized warehouse operations and Cuban localization, exposed a REST API with JWT authentication and synchronized Odoo instances. I developed the React storefront and deployed it with Docker.",
-        "impact": "Comercio electrónico y ERP"
+        "impact": "E-commerce and ERP"
       },
       "es": {
         "eyebrow": "Inventario y tienda en línea",
@@ -125,8 +125,8 @@ export const projects = [
       "es": {
         "eyebrow": "Voz con IA y notas de sesión",
         
-        "description": "Desarrollé la aplicación móvil para conversar con IA en tiempo real, generar resúmenes y notas, y el panel de administración.",
-        "approach": "Conecté React Native con OpenAI Realtime, gestioné sesiones con Express y generó resúmenes con LangChain. Integré notificaciones, suscripciones y HubSpot, desenvolví gráficos de actividad en React y coordiné la publicación en la App Store.",
+        "description": "Desarrollé la aplicación móvil para conversar con IA en tiempo real y generar resúmenes y notas, además del panel de administración.",
+        "approach": "Conecté React Native con OpenAI Realtime, gestioné sesiones con Express y generé resúmenes con LangChain. Integré notificaciones, suscripciones y HubSpot, desarrollé gráficos de actividad en React y coordiné la publicación en la App Store.",
         "impact": "iOS y Android"
       },
       "pt": {
@@ -213,7 +213,7 @@ export const projects = [
       "es": {
         "eyebrow": "Chat comunitario",
         
-        "description": "Desarrollé salas de chat en tiempo real por token SPL con mensajes que vencían a las 24 horas.",
+        "description": "Desarrollé salas de chat en tiempo real por token SPL con mensajes que expiraban a las 24 horas.",
         "approach": "Usé Socket.IO con Redis, implementé tareas en segundo plano con Bull y conecté un bot de Telegram para vincular cuentas. El acceso admitía correo, Telegram o firma de billetera.",
         "impact": "Mensajería en tiempo real"
       },
@@ -252,7 +252,7 @@ export const projects = [
         
         "description": "I built a calendar for managing availability, bookings, cancellations and schedule changes with saved filters.",
         "approach": "I implemented the Next.js interface and a NestJS API for access control, candidates, profiles and calendar templates. I integrated S3 for media and covered critical flows with Cypress acceptance tests.",
-        "impact": "Agenda y selección de personal"
+        "impact": "Scheduling and staffing"
       },
       "es": {
         "eyebrow": "Planificación de personal",
@@ -341,7 +341,7 @@ export const projects = [
         
         "description": "Desarrollé el buscador y los filtros de una plataforma donde las empresas podían encontrar socios y enviar solicitudes.",
         "approach": "Conecté React con GraphQL y desarrollé módulos de NestJS para proyectos, perfiles, pagos y archivos. Definí despliegues de contenedores con CloudFormation e integré Auth0, Stripe, Firebase y Strapi.",
-        "impact": "Más de 500 responsables de decisiones empresariales"
+        "impact": "Más de 500 responsables de la toma de decisiones"
       },
       "pt": {
         "eyebrow": "Busca de projetos B2B",
