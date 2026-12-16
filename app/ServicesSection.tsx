@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { LayoutDashboard, Mail, MessagesSquare, Mic, MoreVertical, Paperclip, Search, Smile, Video, Workflow } from "lucide-react";
+import { LayoutDashboard, MessagesSquare, Mic, MoreVertical, Paperclip, Search, Smile, Video, Workflow } from "lucide-react";
 import { dictionaries, type Locale } from "./i18n";
 import { WhatsAppIcon } from "./SocialIcons";
 import { WorkflowDemo, OrdersDemo } from "./BusinessDemos";
-import { contact } from "./contact";
 
 const servicesCopy = {
   es: {
@@ -13,11 +12,6 @@ const servicesCopy = {
     title: "¿Qué tarea te gustaría",
     emphasis: "automatizar?",
     intro: "Desarrollo soluciones a medida para atender a tus clientes, conectar tus herramientas y simplificar la gestión de tu negocio.",
-    invite: "¿Tienes otra idea en mente?",
-    detail: "Cuéntame qué necesitas y veamos cómo hacerlo realidad.",
-    start: "Hablar por WhatsApp",
-    email: "Enviar un email",
-    message: "Hola, Jose. Tengo una idea para mi negocio y me gustaría conversar contigo.",
     demoLabel: "En acción",
     whatsappName: "Atención al cliente",
     whatsappOnline: "en línea",
@@ -39,11 +33,6 @@ const servicesCopy = {
     title: "Qual tarefa você gostaria de",
     emphasis: "automatizar?",
     intro: "Desenvolvo soluções sob medida para atender seus clientes, conectar suas ferramentas e simplificar a gestão do seu negócio.",
-    invite: "Tem outra ideia em mente?",
-    detail: "Conte o que você precisa e vamos pensar juntos em como tirar sua ideia do papel.",
-    start: "Falar pelo WhatsApp",
-    email: "Enviar um e-mail",
-    message: "Olá, Jose! Tenho uma ideia para o meu negócio e gostaria de conversar com você.",
     demoLabel: "Na prática",
     whatsappName: "Atendimento",
     whatsappOnline: "online",
@@ -65,11 +54,6 @@ const servicesCopy = {
     title: "What task would you like to",
     emphasis: "automate?",
     intro: "I build custom software to help you serve customers, connect your tools and manage day-to-day operations.",
-    invite: "Have another idea in mind?",
-    detail: "Tell me what you need and we’ll explore how to make it happen.",
-    start: "Chat on WhatsApp",
-    email: "Send an email",
-    message: "Hi Jose, I have an idea for my business and would like to discuss it with you.",
     demoLabel: "In action",
     whatsappName: "Customer support",
     whatsappOnline: "online",
@@ -154,8 +138,6 @@ export default function ServicesSection({ locale }: { locale: Locale }) {
   const [messageStep, setMessageStep] = useState(0);
   const [selectedTime, setSelectedTime] = useState("11:30");
   const [selectedWidgetOption, setSelectedWidgetOption] = useState(text.widgetOptions[0]);
-  const message = encodeURIComponent(text.message);
-  const email = `mailto:${contact.email}?subject=${encodeURIComponent(text.eyebrow)}&body=${message}`;
   const demoMessages = demoMode === "whatsapp" ? text.whatsappDemo : text.widgetDemo;
   const lastStep = demoMode === "integrations" ? 5 : demoMode === "systems" ? 4 : demoMessages.length - 1;
   useEffect(() => {
@@ -250,21 +232,6 @@ export default function ServicesSection({ locale }: { locale: Locale }) {
             </div>
           </div>
           <div className="service-demo-laptop-base" aria-hidden="true" />
-        </div>
-      </div>
-      <div className="service-invite" id="contact">
-        <div>
-          <h3>{text.invite}</h3>
-          <p>{text.detail}</p>
-        </div>
-        <div className="service-actions">
-          <a href={`${contact.whatsapp}?text=${message}`} target="_blank" rel="noreferrer"
-            aria-label={text.start} title={text.start}>
-            <WhatsAppIcon />
-          </a>
-          <a href={email} aria-label={text.email} title={text.email}>
-            <Mail aria-hidden="true" size={25} strokeWidth={1.8} />
-          </a>
         </div>
       </div>
     </section>

@@ -14,7 +14,7 @@ type Props = {
 function destination(section: Props["section"]) {
   const hash = window.location.hash;
   if (section === "about") return hash === "#top" || hash === "#about" ? hash : "";
-  if (section === "services" && hash === "#contact") return hash;
+  if (section === "connect" && hash === "#contact") return hash;
   return `#${section}`;
 }
 

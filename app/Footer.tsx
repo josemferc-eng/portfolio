@@ -6,7 +6,7 @@ export default function Footer({ locale }: { locale: Locale }) {
   const text = contactCopy[locale];
   return (
     <footer className="site-footer" id="connect" tabIndex={-1}>
-      <div className="shell">
+      <div className="shell" id="contact">
         <h2>{text.title}</h2>
         <p>{text.invite}</p>
         <div className="footer-actions">
